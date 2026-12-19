@@ -37,6 +37,9 @@ export function getDb(): DatabaseSync {
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
     PRAGMA synchronous = NORMAL;
+    PRAGMA cache_size = -16000;
+    PRAGMA temp_store = MEMORY;
+    PRAGMA mmap_size = 67108864;
   `);
 
   db.exec(`

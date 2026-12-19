@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getActorFromRequest } from "@/lib/actor";
 import { createMeeting, createTask, listTasks } from "@/lib/db";
+import { checkRateLimit } from "@/lib/security";
 import type { TaskStatus } from "@/lib/types";
 import { BatchSaveTasksSchema, CreateTaskSchema } from "@/lib/validation";
 
 export async function GET(req: NextRequest) {
+  const limited = checkRateLimit(req, 90);
+  if (limited) return limited;
+
   try {
     const { searchParams } = new URL(req.url);
     const statusParam = searchParams.get("status") || "all";
@@ -15,24 +19,28 @@ export async function GET(req: NextRequest) {
 
     const result = listTasks({
       status,
-      search: searchParams.get("search") || undefined,
-      owner: searchParams.get("owner") || undefined,
-      team: searchParams.get("team") || undefined,
-      meeting_id: searchParams.get("meeting_id") || undefined,
+      search: searchParams.get("search")?.slice(0, 100) || undefined,
+      owner: searchParams.get("owner")?.slice(0, 80) || undefined,
+      team: searchParams.get("team")?.slice(0, 60) || undefined,
+      meeting_id: searchParams.get("meeting_id")?.slice(0, 64) || undefined,
     });
 
-    return NextResponse.json(result);
+    return NextResponse.json(result, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch {
     return NextResponse.json({ error: "Failed to fetch tasks" }, { status: 500 });
   }
 }
 
 export async function POST(req: NextRequest) {
+  const limited = checkRateLimit(req, 30);
+  if (limited) return limited;
+
   try {
     const body = await req.json();
     const actor = getActorFromRequest(req);
 
-    // Support batch save from extracted review table
     if (Array.isArray(body?.tasks)) {
       const batchParsed = BatchSaveTasksSchema.safeParse(body);
       if (!batchParsed.success) {
@@ -52,7 +60,10 @@ export async function POST(req: NextRequest) {
         createTask({ ...t, meeting_id: meeting.id }, actor)
       );
 
-      return NextResponse.json({ meeting, created }, { status: 201 });
+      return NextResponse.json(
+        { meeting, created },
+        { status: 201, headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     const parsed = CreateTaskSchema.safeParse(body);
@@ -64,7 +75,10 @@ export async function POST(req: NextRequest) {
     }
 
     const task = createTask(parsed.data, actor);
-    return NextResponse.json({ task }, { status: 201 });
+    return NextResponse.json(
+      { task },
+      { status: 201, headers: { "Cache-Control": "no-store" } }
+    );
   } catch {
     return NextResponse.json({ error: "Failed to create task" }, { status: 500 });
   }

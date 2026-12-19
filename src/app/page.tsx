@@ -109,30 +109,53 @@ export default function HomePage() {
     [userName]
   );
 
-  const fetchTasks = useCallback(async () => {
-    setLoadingTasks(true);
-    try {
-      const params = new URLSearchParams();
-      if (statusFilter !== "all") params.set("status", statusFilter);
-      if (searchQuery.trim()) params.set("search", searchQuery.trim());
-      if (ownerFilter !== "all") params.set("owner", ownerFilter);
-      if (teamFilter !== "all") params.set("team", teamFilter);
+  const fetchTasks = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoadingTasks(true);
+      try {
+        const params = new URLSearchParams();
+        if (statusFilter !== "all") params.set("status", statusFilter);
+        if (searchQuery.trim()) params.set("search", searchQuery.trim());
+        if (ownerFilter !== "all") params.set("owner", ownerFilter);
+        if (teamFilter !== "all") params.set("team", teamFilter);
 
-      const res = await fetch(`/api/tasks?${params.toString()}`);
-      const data = await res.json();
-      setTasks(data.tasks ?? []);
-      if (data.stats) setStats(data.stats);
-    } finally {
-      setLoadingTasks(false);
-    }
-  }, [statusFilter, searchQuery, ownerFilter, teamFilter]);
+        const res = await fetch(`/api/tasks?${params.toString()}`, { signal });
+        const data = await res.json();
+        setTasks(data.tasks ?? []);
+        if (data.stats) setStats(data.stats);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setFeedback("Failed to load tasks. Please refresh.");
+        }
+      } finally {
+        setLoadingTasks(false);
+      }
+    },
+    [statusFilter, searchQuery, ownerFilter, teamFilter]
+  );
 
   useEffect(() => {
+    const controller = new AbortController();
     const timer = setTimeout(() => {
-      fetchTasks();
-    }, 100);
-    return () => clearTimeout(timer);
+      fetchTasks(controller.signal);
+    }, 120);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [fetchTasks]);
+
+  const tasksByStatus = useMemo(() => {
+    const grouped: Record<TaskStatus, Task[]> = {
+      todo: [],
+      in_progress: [],
+      completed: [],
+    };
+    for (const task of tasks) {
+      grouped[task.status].push(task);
+    }
+    return grouped;
+  }, [tasks]);
 
   const uniqueOwners = useMemo(() => {
     const set = new Set(tasks.map((t) => t.assigned_to).filter(Boolean));
@@ -668,7 +691,7 @@ export default function HomePage() {
             <div className="grid gap-4 lg:grid-cols-3">
               {columns.map((colStatus) => {
                 const meta = STATUS_META[colStatus];
-                const colTasks = tasks.filter((t) => t.status === colStatus);
+                const colTasks = tasksByStatus[colStatus];
                 return (
                   <div
                     key={colStatus}
