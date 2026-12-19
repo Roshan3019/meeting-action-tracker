@@ -44,21 +44,21 @@ const STATUS_META: Record<
 > = {
   todo: {
     label: "To Do",
-    dot: "bg-slate-400",
-    badge: "bg-slate-100 text-slate-700 border-slate-200",
-    columnBg: "bg-slate-50/70",
+    dot: "bg-[#C49B33]",
+    badge: "bg-[#FBF6E8] text-[#8A6A1C] border-[#EFE3C2]",
+    columnBg: "bg-[#FBF9F4]",
   },
   in_progress: {
     label: "In Progress",
-    dot: "bg-blue-500",
-    badge: "bg-blue-50 text-blue-700 border-blue-200",
-    columnBg: "bg-blue-50/30",
+    dot: "bg-[#5D82A1]",
+    badge: "bg-[#EEF3F7] text-[#3B5B75] border-[#D8E3EC]",
+    columnBg: "bg-[#F3F6F8]",
   },
   completed: {
     label: "Completed",
-    dot: "bg-emerald-500",
-    badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    columnBg: "bg-emerald-50/30",
+    dot: "bg-[#3F7A56]",
+    badge: "bg-[#EDF5EC] text-[#2B593F] border-[#CFE3CC]",
+    columnBg: "bg-[#F2F7F1]",
   },
 };
 
@@ -285,33 +285,33 @@ export default function HomePage() {
   const columns: TaskStatus[] = ["todo", "in_progress", "completed"];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#18221D]">
       {/* SaaS Top Navigation */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-[#E7E5DE] bg-[#FFFFFF]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-xs">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1E3A2F] text-[#C8DF8A] shadow-xs">
               <CheckCircle2 className="h-4 w-4" />
             </div>
             <div className="flex items-center gap-2.5">
-              <span className="text-sm font-semibold tracking-tight text-slate-900">
+              <span className="text-sm font-semibold tracking-tight text-[#18221D]">
                 ActionTrack
               </span>
-              <span className="hidden rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-500 sm:inline-block">
+              <span className="hidden rounded-full border border-[#E7E5DE] bg-[#F7F6F2] px-2.5 py-0.5 text-[11px] font-medium text-[#636E68] sm:inline-block">
                 Meeting Action Tracker
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1.5">
-              <User className="h-3.5 w-3.5 text-slate-400" />
+            <div className="flex items-center gap-1.5 rounded-lg border border-[#E7E5DE] bg-[#F7F6F2] px-2.5 py-1.5">
+              <User className="h-3.5 w-3.5 text-[#636E68]" />
               <input
                 type="text"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
                 aria-label="Your name"
-                className="w-24 bg-transparent text-xs font-medium text-slate-700 outline-none"
+                className="w-24 bg-transparent text-xs font-medium text-[#18221D] outline-none"
                 placeholder="Your name"
               />
             </div>
@@ -319,9 +319,9 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setEditingTask(null)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E3A2F] px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition hover:bg-[#162C23]"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-3.5 w-3.5 text-[#C8DF8A]" />
               New Task
             </button>
           </div>
@@ -330,20 +330,20 @@ export default function HomePage() {
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
         {/* Progress & KPI Overview */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+        <section className="rounded-2xl border border-[#E7E5DE] bg-white p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="text-base font-semibold tracking-tight text-slate-900">
+              <h1 className="text-base font-semibold tracking-tight text-[#18221D]">
                 Action Items Overview
               </h1>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-[#636E68]">
                 {stats.completed} of {stats.total} tasks completed ({completionPercent}%)
               </p>
             </div>
             <div className="w-full sm:w-56">
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#ECEAE3]">
                 <div
-                  className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                  className="h-full rounded-full bg-[#2B593F] transition-all duration-300"
                   style={{ width: `${completionPercent}%` }}
                 />
               </div>
@@ -356,36 +356,36 @@ export default function HomePage() {
                 key: "all",
                 label: "All Tasks",
                 value: stats.total,
-                dot: "bg-slate-400",
-                tone: "text-slate-900",
+                dot: "bg-[#636E68]",
+                tone: "text-[#18221D]",
               },
               {
                 key: "todo",
                 label: "To Do",
                 value: stats.todo,
-                dot: "bg-slate-400",
-                tone: "text-slate-800",
+                dot: "bg-[#C49B33]",
+                tone: "text-[#18221D]",
               },
               {
                 key: "in_progress",
                 label: "In Progress",
                 value: stats.in_progress,
-                dot: "bg-blue-500",
-                tone: "text-blue-700",
+                dot: "bg-[#5D82A1]",
+                tone: "text-[#3B5B75]",
               },
               {
                 key: "completed",
                 label: "Completed",
                 value: stats.completed,
-                dot: "bg-emerald-500",
-                tone: "text-emerald-700",
+                dot: "bg-[#3F7A56]",
+                tone: "text-[#2B593F]",
               },
               {
                 key: "overdue",
                 label: "Overdue",
                 value: stats.overdue,
-                dot: stats.overdue > 0 ? "bg-rose-500" : "bg-slate-300",
-                tone: stats.overdue > 0 ? "text-rose-600" : "text-slate-500",
+                dot: stats.overdue > 0 ? "bg-[#C94A4A]" : "bg-[#B7BEB9]",
+                tone: stats.overdue > 0 ? "text-[#A8383B]" : "text-[#8B958F]",
               },
             ].map((item) => {
               const active = statusFilter === item.key;
@@ -398,13 +398,13 @@ export default function HomePage() {
                   }
                   className={`rounded-xl border px-3.5 py-3 text-left transition ${
                     active
-                      ? "border-indigo-600 bg-indigo-50/30 ring-1 ring-indigo-600"
-                      : "border-slate-200 bg-white hover:border-slate-300"
+                      ? "border-[#1E3A2F] bg-[#EEF4DF]/45 ring-1 ring-[#1E3A2F]"
+                      : "border-[#E7E5DE] bg-white hover:border-[#CFCBC0]"
                   }`}
                 >
                   <div className="flex items-center gap-1.5">
                     <span className={`h-2 w-2 rounded-full ${item.dot}`} />
-                    <span className="text-xs font-medium text-slate-500">{item.label}</span>
+                    <span className="text-xs font-medium text-[#636E68]">{item.label}</span>
                   </div>
                   <p className={`mt-1.5 text-2xl font-semibold tracking-tight ${item.tone}`}>
                     {item.value}
@@ -416,28 +416,28 @@ export default function HomePage() {
         </section>
 
         {/* Meeting Notes Capture & Extraction */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+        <section className="rounded-2xl border border-[#E7E5DE] bg-white shadow-xs">
           <div className="flex items-center justify-between px-5 py-3.5">
             <button
               type="button"
               onClick={() => setNotesOpen((v) => !v)}
-              className="flex items-center gap-2 text-left"
+              className="flex items-center gap-2.5 text-left"
             >
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EEF4DF] text-[#1E3A2F]">
                 <FileText className="h-3.5 w-3.5" />
               </div>
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-[#18221D]">
                   Convert Meeting Notes into Tasks
                 </h2>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[#636E68]">
                   Paste raw notes to extract tasks, owners, and deadlines automatically
                 </p>
               </div>
               {notesOpen ? (
-                <ChevronUp className="ml-2 h-4 w-4 text-slate-400" />
+                <ChevronUp className="ml-2 h-4 w-4 text-[#8B958F]" />
               ) : (
-                <ChevronDown className="ml-2 h-4 w-4 text-slate-400" />
+                <ChevronDown className="ml-2 h-4 w-4 text-[#8B958F]" />
               )}
             </button>
 
@@ -449,7 +449,7 @@ export default function HomePage() {
                   setAgenda("Q4 Mobile Launch & Customer Onboarding");
                   setFeedback(null);
                 }}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                className="rounded-lg border border-[#E7E5DE] bg-[#F7F6F2] px-2.5 py-1 text-xs font-medium text-[#3C4842] transition hover:bg-[#ECEAE3] hover:text-[#18221D]"
               >
                 Load sample
               </button>
@@ -457,7 +457,7 @@ export default function HomePage() {
           </div>
 
           {notesOpen && (
-            <div className="border-t border-slate-100 p-5">
+            <div className="border-t border-[#EFECE6] p-5">
               <form onSubmit={handleExtractNotes} className="space-y-3">
                 <div className="grid gap-3 sm:grid-cols-4">
                   <input
@@ -465,14 +465,14 @@ export default function HomePage() {
                     value={agenda}
                     onChange={(e) => setAgenda(e.target.value)}
                     placeholder="Meeting Agenda / Title (optional)"
-                    className="sm:col-span-3 rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/10"
+                    className="sm:col-span-3 rounded-lg border border-[#E7E5DE] bg-[#F7F6F2]/70 px-3 py-2 text-sm text-[#18221D] outline-none transition focus:border-[#1E3A2F] focus:bg-white focus:ring-2 focus:ring-[#1E3A2F]/10"
                   />
                   <button
                     type="submit"
                     disabled={extracting}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-slate-800 disabled:opacity-50"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1E3A2F] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#162C23] disabled:opacity-50"
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
+                    <Sparkles className="h-3.5 w-3.5 text-[#C8DF8A]" />
                     {extracting ? "Extracting..." : "Extract Action Items"}
                   </button>
                 </div>
@@ -482,25 +482,25 @@ export default function HomePage() {
                   value={rawNotes}
                   onChange={(e) => setRawNotes(e.target.value)}
                   placeholder="Paste meeting notes here... e.g.&#10;- @Priya to finalize UI mockups by Friday [Design] #high&#10;- @Alex will deploy staging build by 2026-12-24 [DevOps]"
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/10"
+                  className="w-full rounded-lg border border-[#E7E5DE] bg-[#F7F6F2]/70 px-3 py-2.5 text-sm text-[#18221D] outline-none transition focus:border-[#1E3A2F] focus:bg-white focus:ring-2 focus:ring-[#1E3A2F]/10"
                 />
               </form>
 
               {feedback && (
-                <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">
+                <div className="mt-3 rounded-lg border border-[#E7E5DE] bg-[#F7F6F2] px-3 py-2 text-xs text-[#3C4842]">
                   {feedback}
                 </div>
               )}
 
               {drafts.length > 0 && (
-                <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/30 p-4">
+                <div className="mt-4 rounded-xl border border-[#DCE6C7] bg-[#EEF4DF]/45 p-4">
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-slate-900">
+                      <span className="text-xs font-semibold text-[#18221D]">
                         Review Extracted Tasks ({drafts.length})
                       </span>
                       {extractionEngine && (
-                        <span className="rounded-full border border-indigo-200 bg-white px-2 py-0.5 text-[10px] font-medium text-indigo-700">
+                        <span className="rounded-full border border-[#DCE6C7] bg-white px-2 py-0.5 text-[10px] font-medium text-[#2B593F]">
                           {extractionEngine}
                         </span>
                       )}
@@ -509,7 +509,7 @@ export default function HomePage() {
                       <button
                         type="button"
                         onClick={() => setDrafts([])}
-                        className="rounded-lg px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200/60"
+                        className="rounded-lg px-2.5 py-1 text-xs font-medium text-[#636E68] hover:bg-[#E7E5DE]/60"
                       >
                         Discard
                       </button>
@@ -517,7 +517,7 @@ export default function HomePage() {
                         type="button"
                         onClick={handleSaveDrafts}
                         disabled={savingDrafts}
-                        className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50"
+                        className="rounded-lg bg-[#1E3A2F] px-3.5 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-[#162C23] disabled:opacity-50"
                       >
                         {savingDrafts
                           ? "Saving..."
@@ -530,13 +530,13 @@ export default function HomePage() {
                     {drafts.map((draft, idx) => (
                       <div
                         key={idx}
-                        className="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 bg-white p-2.5 sm:grid-cols-12 sm:items-center"
+                        className="grid grid-cols-1 gap-2 rounded-lg border border-[#E7E5DE] bg-white p-2.5 sm:grid-cols-12 sm:items-center"
                       >
                         <input
                           type="text"
                           value={draft.title}
                           onChange={(e) => updateDraft(idx, { title: e.target.value })}
-                          className="sm:col-span-5 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-indigo-500"
+                          className="sm:col-span-5 rounded-md border border-[#E7E5DE] px-2.5 py-1.5 text-xs text-[#18221D] outline-none focus:border-[#1E3A2F]"
                           placeholder="Task title"
                         />
                         <input
@@ -545,14 +545,14 @@ export default function HomePage() {
                           onChange={(e) =>
                             updateDraft(idx, { assigned_to: e.target.value })
                           }
-                          className="sm:col-span-2 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-indigo-500"
+                          className="sm:col-span-2 rounded-md border border-[#E7E5DE] px-2.5 py-1.5 text-xs text-[#18221D] outline-none focus:border-[#1E3A2F]"
                           placeholder="Owner"
                         />
                         <input
                           type="text"
                           value={draft.team}
                           onChange={(e) => updateDraft(idx, { team: e.target.value })}
-                          className="sm:col-span-2 rounded-md border border-slate-200 px-2.5 py-1.5 text-xs text-slate-900 outline-none focus:border-indigo-500"
+                          className="sm:col-span-2 rounded-md border border-[#E7E5DE] px-2.5 py-1.5 text-xs text-[#18221D] outline-none focus:border-[#1E3A2F]"
                           placeholder="Team"
                         />
                         <input
@@ -561,12 +561,12 @@ export default function HomePage() {
                           onChange={(e) =>
                             updateDraft(idx, { deadline: e.target.value || null })
                           }
-                          className="sm:col-span-2 rounded-md border border-slate-200 px-2 py-1.5 text-xs text-slate-900 outline-none focus:border-indigo-500"
+                          className="sm:col-span-2 rounded-md border border-[#E7E5DE] px-2 py-1.5 text-xs text-[#18221D] outline-none focus:border-[#1E3A2F]"
                         />
                         <button
                           type="button"
                           onClick={() => removeDraft(idx)}
-                          className="sm:col-span-1 flex items-center justify-center rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="sm:col-span-1 flex items-center justify-center rounded-md p-1.5 text-[#8B958F] hover:bg-[#FDF2F2] hover:text-[#A8383B]"
                           aria-label="Remove draft"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -586,13 +586,13 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#8B958F]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search tasks, owners, teams..."
-                  className="w-60 rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-3 text-xs text-slate-900 shadow-xs outline-none focus:border-indigo-500"
+                  className="w-60 rounded-lg border border-[#E7E5DE] bg-white py-1.5 pl-8 pr-3 text-xs text-[#18221D] shadow-xs outline-none focus:border-[#1E3A2F]"
                 />
               </div>
 
@@ -600,7 +600,7 @@ export default function HomePage() {
                 value={ownerFilter}
                 onChange={(e) => setOwnerFilter(e.target.value)}
                 aria-label="Filter by owner"
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 shadow-xs outline-none focus:border-indigo-500"
+                className="rounded-lg border border-[#E7E5DE] bg-white px-2.5 py-1.5 text-xs text-[#3C4842] shadow-xs outline-none focus:border-[#1E3A2F]"
               >
                 <option value="all">All Owners</option>
                 {uniqueOwners.map((owner) => (
@@ -614,7 +614,7 @@ export default function HomePage() {
                 value={teamFilter}
                 onChange={(e) => setTeamFilter(e.target.value)}
                 aria-label="Filter by team"
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 shadow-xs outline-none focus:border-indigo-500"
+                className="rounded-lg border border-[#E7E5DE] bg-white px-2.5 py-1.5 text-xs text-[#3C4842] shadow-xs outline-none focus:border-[#1E3A2F]"
               >
                 <option value="all">All Teams</option>
                 {uniqueTeams.map((team) => (
@@ -625,14 +625,14 @@ export default function HomePage() {
               </select>
             </div>
 
-            <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-xs">
+            <div className="flex rounded-lg border border-[#E7E5DE] bg-white p-0.5 shadow-xs">
               <button
                 type="button"
                 onClick={() => setViewMode("board")}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition ${
                   viewMode === "board"
-                    ? "bg-slate-900 text-white"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#1E3A2F] text-white"
+                    : "text-[#636E68] hover:text-[#18221D]"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -643,8 +643,8 @@ export default function HomePage() {
                 onClick={() => setViewMode("list")}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-xs font-medium transition ${
                   viewMode === "list"
-                    ? "bg-slate-900 text-white"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#1E3A2F] text-white"
+                    : "text-[#636E68] hover:text-[#18221D]"
                 }`}
               >
                 <List className="h-3.5 w-3.5" />
@@ -654,13 +654,13 @@ export default function HomePage() {
           </div>
 
           {loadingTasks ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-xs text-slate-500">
+            <div className="rounded-2xl border border-[#E7E5DE] bg-white p-10 text-center text-xs text-[#636E68]">
               Loading tasks...
             </div>
           ) : tasks.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-              <p className="text-sm font-medium text-slate-700">No tasks match your filters</p>
-              <p className="mt-1 text-xs text-slate-500">
+            <div className="rounded-2xl border border-dashed border-[#D6D3C9] bg-white p-12 text-center">
+              <p className="text-sm font-medium text-[#3C4842]">No tasks match your filters</p>
+              <p className="mt-1 text-xs text-[#636E68]">
                 Paste meeting notes above or click New Task to create an action item.
               </p>
             </div>
@@ -672,16 +672,16 @@ export default function HomePage() {
                 return (
                   <div
                     key={colStatus}
-                    className={`flex flex-col rounded-2xl border border-slate-200/90 p-3.5 ${meta.columnBg}`}
+                    className={`flex flex-col rounded-2xl border border-[#E7E5DE] p-3.5 ${meta.columnBg}`}
                   >
                     <div className="mb-3 flex items-center justify-between px-1">
                       <div className="flex items-center gap-2">
                         <span className={`h-2.5 w-2.5 rounded-full ${meta.dot}`} />
-                        <span className="text-xs font-semibold text-slate-800">
+                        <span className="text-xs font-semibold text-[#18221D]">
                           {meta.label}
                         </span>
                       </div>
-                      <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                      <span className="rounded-full border border-[#E7E5DE] bg-white px-2 py-0.5 text-[11px] font-medium text-[#636E68]">
                         {colTasks.length}
                       </span>
                     </div>
@@ -692,47 +692,47 @@ export default function HomePage() {
                         return (
                           <article
                             key={task.id}
-                            className={`rounded-xl border bg-white p-3.5 shadow-xs transition hover:border-slate-300 ${
-                              overdue ? "border-rose-200" : "border-slate-200"
+                            className={`rounded-xl border bg-white p-3.5 shadow-xs transition hover:border-[#CFCBC0] ${
+                              overdue ? "border-[#F5D0D0]" : "border-[#E7E5DE]"
                             }`}
                           >
                             <div className="flex items-start justify-between gap-2">
                               <h3
                                 className={`text-sm font-medium leading-snug ${
                                   task.status === "completed"
-                                    ? "text-slate-400 line-through"
-                                    : "text-slate-900"
+                                    ? "text-[#8B958F] line-through"
+                                    : "text-[#18221D]"
                                 }`}
                               >
                                 {task.title}
                               </h3>
                               {task.priority === "high" && (
-                                <span className="shrink-0 rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
+                                <span className="shrink-0 rounded-md border border-[#EFE3C2] bg-[#FBF6E8] px-1.5 py-0.5 text-[10px] font-medium text-[#8A6A1C]">
                                   High
                                 </span>
                               )}
                             </div>
 
                             {task.details && (
-                              <p className="mt-1.5 line-clamp-2 text-xs text-slate-500">
+                              <p className="mt-1.5 line-clamp-2 text-xs text-[#636E68]">
                                 {task.details}
                               </p>
                             )}
 
                             <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
-                              <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
-                                <User className="h-3 w-3 text-slate-400" />
+                              <span className="inline-flex items-center gap-1 rounded-md bg-[#F3F2EC] px-2 py-0.5 font-medium text-[#3C4842]">
+                                <User className="h-3 w-3 text-[#636E68]" />
                                 {task.assigned_to}
                               </span>
-                              <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+                              <span className="rounded-md border border-[#E7E5DE] bg-white px-2 py-0.5 text-[#636E68]">
                                 {task.team}
                               </span>
                               {task.deadline && (
                                 <span
                                   className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium ${
                                     overdue
-                                      ? "border border-rose-200 bg-rose-50 text-rose-700"
-                                      : "border border-slate-200 bg-slate-50 text-slate-600"
+                                      ? "border border-[#F5D0D0] bg-[#FDF2F2] text-[#A8383B]"
+                                      : "border border-[#E7E5DE] bg-[#F7F6F2] text-[#636E68]"
                                   }`}
                                 >
                                   {overdue ? (
@@ -745,7 +745,7 @@ export default function HomePage() {
                               )}
                             </div>
 
-                            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
+                            <div className="mt-3 flex items-center justify-between border-t border-[#EFECE6] pt-2.5">
                               <select
                                 value={task.status}
                                 onChange={(e) =>
@@ -765,7 +765,7 @@ export default function HomePage() {
                                 <button
                                   type="button"
                                   onClick={() => setEditingTask(task)}
-                                  className="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                                  className="rounded-md p-1.5 text-[#8B958F] transition hover:bg-[#F3F2EC] hover:text-[#18221D]"
                                   aria-label="Edit task"
                                 >
                                   <Pencil className="h-3.5 w-3.5" />
@@ -773,7 +773,7 @@ export default function HomePage() {
                                 <button
                                   type="button"
                                   onClick={() => setHistoryTask(task)}
-                                  className="rounded-md p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                                  className="rounded-md p-1.5 text-[#8B958F] transition hover:bg-[#F3F2EC] hover:text-[#18221D]"
                                   aria-label="View activity history"
                                 >
                                   <History className="h-3.5 w-3.5" />
@@ -781,7 +781,7 @@ export default function HomePage() {
                                 <button
                                   type="button"
                                   onClick={() => handleDeleteTask(task)}
-                                  className="rounded-md p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                                  className="rounded-md p-1.5 text-[#8B958F] transition hover:bg-[#FDF2F2] hover:text-[#A8383B]"
                                   aria-label="Delete task"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" />
@@ -798,10 +798,10 @@ export default function HomePage() {
             </div>
           ) : (
             /* SaaS Data Table List View */
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div className="overflow-hidden rounded-2xl border border-[#E7E5DE] bg-white shadow-xs">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 bg-slate-50/80 text-slate-500">
+                  <thead className="border-b border-[#E7E5DE] bg-[#F7F6F2] text-[#636E68]">
                     <tr>
                       <th className="px-4 py-3 font-medium">Task & Details</th>
                       <th className="px-4 py-3 font-medium">Owner</th>
@@ -811,42 +811,42 @@ export default function HomePage() {
                       <th className="px-4 py-3 text-right font-medium">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#EFECE6]">
                     {tasks.map((task) => {
                       const overdue = isOverdue(task);
                       return (
-                        <tr key={task.id} className="transition hover:bg-slate-50/70">
+                        <tr key={task.id} className="transition hover:bg-[#F7F6F2]/60">
                           <td className="px-4 py-3.5">
                             <p
                               className={`font-medium ${
                                 task.status === "completed"
-                                  ? "text-slate-400 line-through"
-                                  : "text-slate-900"
+                                  ? "text-[#8B958F] line-through"
+                                  : "text-[#18221D]"
                               }`}
                             >
                               {task.title}
                             </p>
                             {task.details && (
-                              <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500">
+                              <p className="mt-0.5 line-clamp-1 text-[11px] text-[#636E68]">
                                 {task.details}
                               </p>
                             )}
                           </td>
-                          <td className="px-4 py-3.5 font-medium text-slate-700">
+                          <td className="px-4 py-3.5 font-medium text-[#3C4842]">
                             {task.assigned_to}
                           </td>
-                          <td className="px-4 py-3.5 text-slate-600">{task.team}</td>
+                          <td className="px-4 py-3.5 text-[#636E68]">{task.team}</td>
                           <td className="px-4 py-3.5">
                             {task.deadline ? (
                               <span
                                 className={
-                                  overdue ? "font-medium text-rose-600" : "text-slate-600"
+                                  overdue ? "font-medium text-[#A8383B]" : "text-[#636E68]"
                                 }
                               >
                                 {overdue ? `${task.deadline} (Overdue)` : task.deadline}
                               </span>
                             ) : (
-                              <span className="text-slate-400">—</span>
+                              <span className="text-[#8B958F]">—</span>
                             )}
                           </td>
                           <td className="px-4 py-3.5">
@@ -869,7 +869,7 @@ export default function HomePage() {
                               <button
                                 type="button"
                                 onClick={() => setEditingTask(task)}
-                                className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                                className="rounded-md p-1.5 text-[#8B958F] hover:bg-[#F3F2EC] hover:text-[#18221D]"
                                 aria-label="Edit task"
                               >
                                 <Pencil className="h-3.5 w-3.5" />
@@ -877,7 +877,7 @@ export default function HomePage() {
                               <button
                                 type="button"
                                 onClick={() => setHistoryTask(task)}
-                                className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                                className="rounded-md p-1.5 text-[#8B958F] hover:bg-[#F3F2EC] hover:text-[#18221D]"
                                 aria-label="View activity history"
                               >
                                 <History className="h-3.5 w-3.5" />
@@ -885,7 +885,7 @@ export default function HomePage() {
                               <button
                                 type="button"
                                 onClick={() => handleDeleteTask(task)}
-                                className="rounded-md p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                                className="rounded-md p-1.5 text-[#8B958F] hover:bg-[#FDF2F2] hover:text-[#A8383B]"
                                 aria-label="Delete task"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
