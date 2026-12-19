@@ -17,3 +17,6 @@ next-env.d.ts
 .env*.local
 .DS_Store
 *.tsbuildinfo
+
+# Local conversation export (keep out of GitHub)
+CONVERSATION_HISTORY.md
